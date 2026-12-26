@@ -292,8 +292,11 @@ public class MainActivity extends Activity {
     // ── Status, mode, daftar (§12, §13.1) ──
 
     private boolean isListenerEnabled() {
+        // Nilai literal dipakai karena konstanta Settings.Secure.ENABLED_NOTIFICATION_LISTENERS
+        // hilang dari android.jar platform-34 rev 3 / platform-35 (paket SDK terbaru),
+        // padahal nilai key runtime-nya tetap "enabled_notification_listeners" sejak API 13.
         String raw = Settings.Secure.getString(getContentResolver(),
-                Settings.Secure.ENABLED_NOTIFICATION_LISTENERS);
+                "enabled_notification_listeners");
         String component = getPackageName() + "/" + NotifListener.class.getName();
         return raw != null && raw.contains(component);
     }
